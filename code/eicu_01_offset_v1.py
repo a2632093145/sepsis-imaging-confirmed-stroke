@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import duckdb
 c = duckdb.connect()
-b = "<LOCAL_PATH>"
+b = "data/mimiciv/mimic-SQL知识库/parquet/eicu_crd/eicu_crd"
 print("=== eICU diagnosis 列 ===")
 print([r[0] for r in c.execute("describe select * from read_parquet('" + b + "/diagnosis.parquet')").fetchall()])
 print()

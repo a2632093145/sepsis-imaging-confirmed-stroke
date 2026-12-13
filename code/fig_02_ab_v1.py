@@ -62,7 +62,7 @@ fig.tight_layout(); fig.savefig(FIG+"/Fig3_love.png", dpi=300); plt.close(fig)
 # ---- 图4 累积死亡曲线（KM）----
 mo = pd.read_parquet(BASE + "/data/outcome_mortality.parquet")
 psm = pd.read_parquet(BASE + "/data/psm_matched.parquet")
-c = duckdb.connect(r"<LOCAL_PATH>", read_only=True)
+c = duckdb.connect(r"data/mimic-code-build/mimiciv_concepts.duckdb", read_only=True)
 ids = ",".join(str(int(x)) for x in psm.hadm_id.unique())
 adm = c.execute("select hadm_id, dischtime, deathtime from mimiciv_hosp.admissions where hadm_id in (" + ids + ")").fetchdf()
 tim = c.execute("select stay_id, icu_intime from mimiciv_derived.icustay_detail where stay_id in ("

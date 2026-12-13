@@ -9,7 +9,7 @@ from sklearn.impute import SimpleImputer
 from sklearn.pipeline import Pipeline
 
 BASE = r"."
-c = duckdb.connect(r"<LOCAL_PATH>", read_only=True)
+c = duckdb.connect(r"data/mimic-code-build/mimiciv_concepts.duckdb", read_only=True)
 base = pd.read_parquet(BASE + "/data/analysis_mimic.parquet")
 
 sql = "select hadm_id, cerebrovascular_disease from mimiciv_derived.charlson"

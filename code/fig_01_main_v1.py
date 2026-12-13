@@ -30,7 +30,7 @@ clf.fit(imp.transform(Xtr), ytr)
 p_te = clf.predict_proba(imp.transform(Xte))[:,1]
 
 c = duckdb.connect()
-B = "<LOCAL_PATH>"
+B = "data/mimiciv/mimic-SQL知识库/parquet/eicu_crd/eicu_crd"
 e = pd.read_parquet(BASE + "/data/analysis_eicu_v2.parquet")
 mort = c.execute("select patientunitstayid, hospitaldischargestatus from read_parquet('" + B + "/patient.parquet')").fetchdf()
 e = e.merge(mort, on="patientunitstayid", how="left")

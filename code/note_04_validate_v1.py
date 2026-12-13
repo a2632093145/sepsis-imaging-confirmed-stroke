@@ -2,7 +2,7 @@
 """校验分类器：把触发判定的原句打出来看真假。"""
 import duckdb, pandas as pd, re
 BASE = r"."
-NOTE = "<LOCAL_PATH>"
+NOTE = "data/MIMIC-IV-Note-2.2-official/note/radiology.csv.gz"
 c = duckdb.connect()
 flag = pd.read_parquet(BASE + "/data/radiology_acute_stroke.parquet")
 pos = flag[flag.acute_stroke==1].head(400)

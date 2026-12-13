@@ -3,7 +3,7 @@
 import duckdb, pandas as pd
 BASE = r"."
 df = pd.read_parquet(BASE + "/data/analysis_mimic.parquet")
-c = duckdb.connect(r"<LOCAL_PATH>", read_only=True)
+c = duckdb.connect(r"data/mimic-code-build/mimiciv_concepts.duckdb", read_only=True)
 
 # 取 3 名卒中 + 3 名非卒中做逐项核对
 sample = pd.concat([df[df.cva==1].head(3), df[df.cva==0].head(3)])

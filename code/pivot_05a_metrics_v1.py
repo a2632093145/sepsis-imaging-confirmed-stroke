@@ -24,7 +24,7 @@ clf = lgb.LGBMClassifier(n_estimators=400, num_leaves=31, learning_rate=0.05, ra
 clf.fit(imp.transform(Xtr), ytr)
 p_te = clf.predict_proba(imp.transform(Xte))[:,1]
 
-B = "<LOCAL_PATH>"
+B = "data/mimiciv/mimic-SQL知识库/parquet/eicu_crd/eicu_crd"
 e = pd.read_parquet(BASE + "/data/analysis_eicu_v2.parquet")
 mort = c.execute("select patientunitstayid, hospitaldischargestatus from read_parquet('" + B + "/patient.parquet')").fetchdf()
 e = e.merge(mort, on="patientunitstayid", how="left")

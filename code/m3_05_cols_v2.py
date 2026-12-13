@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import duckdb
 c = duckdb.connect()
-B = "<LOCAL_PATH>"
+B = "data/mimiciv/mimic-SQL知识库/parquet/mimiciii/mimiciii"
 for t in ["labs_first_day","blood_gas_first_day"]:
     cols = [r[0] for r in c.execute("describe select * from read_parquet('" + B + "/" + t + ".parquet') limit 1").fetchall()]
     print("===", t)

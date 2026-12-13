@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import duckdb
-c = duckdb.connect(r"<LOCAL_PATH>", read_only=True)
+c = duckdb.connect(r"data/mimic-code-build/mimiciv_concepts.duckdb", read_only=True)
 MAL = "SELECT DISTINCT hadm_id FROM mimiciv_hosp.diagnoses_icd WHERE icd_code LIKE 'C%' OR icd_code LIKE '1%'"
 COV = "SELECT DISTINCT hadm_id FROM mimiciv_hosp.diagnoses_icd WHERE icd_code LIKE 'U07%' OR icd_code IN ('B342','B9729')"
 ACUTE = "(icd_code LIKE 'I63%' OR icd_code LIKE 'I61%' OR icd_code LIKE 'I62%' OR icd_code LIKE 'I64%' OR icd_code LIKE '434%' OR icd_code LIKE '433%' OR icd_code LIKE '436%' OR icd_code LIKE '431%' OR icd_code LIKE '432%' OR icd_code LIKE '430%')"

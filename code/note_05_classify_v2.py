@@ -3,7 +3,7 @@
 import duckdb, pandas as pd, re
 
 BASE = r"."
-NOTE = "<LOCAL_PATH>"
+NOTE = "data/MIMIC-IV-Note-2.2-official/note/radiology.csv.gz"
 c = duckdb.connect()
 
 coh = pd.read_parquet(BASE + "/data/analysis_mimic.parquet")[["subject_id","hadm_id","stay_id","icu_intime"]]

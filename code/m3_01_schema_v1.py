@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import duckdb, os
 c = duckdb.connect()
-B = "<LOCAL_PATH>"
+B = "data/mimiciv/mimic-SQL知识库/parquet/mimiciii"
 print("目录:", os.listdir(B))
 sub = B + "/mimiciii"
 if os.path.exists(sub):

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import duckdb
-for p in [r"<LOCAL_PATH>"]:
+for p in [r"data/mimic-code-build/mimiciv_concepts.duckdb"]:
     print("=== ", p)
     try:
         c = duckdb.connect(p, read_only=True)

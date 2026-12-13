@@ -2,7 +2,7 @@
 """eICU 院内死亡可得性快查。"""
 import duckdb
 c = duckdb.connect()
-B = "<LOCAL_PATH>"
+B = "data/mimiciv/mimic-SQL知识库/parquet/eicu_crd/eicu_crd"
 q = ("select hospitaldischargestatus, count(*) n from read_parquet('" + B + "/patient.parquet') "
      "group by 1 order by n desc")
 print(c.execute(q).fetchdf().to_string())

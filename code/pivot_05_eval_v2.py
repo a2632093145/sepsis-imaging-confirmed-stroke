@@ -12,7 +12,7 @@ BASE = r"."
 F15 = ["age","weight","gcs","anion_gap","sodium","potassium","lactate","ph","rbc","hf","htn","hld","pna","abx","vp"]
 SEED = 42
 c = duckdb.connect()
-B = "<LOCAL_PATH>"
+B = "data/mimiciv/mimic-SQL知识库/parquet/eicu_crd/eicu_crd"
 
 base = pd.read_parquet(BASE + "/data/analysis_mimic.parquet")
 mo = pd.read_parquet(BASE + "/data/outcome_mortality.parquet")

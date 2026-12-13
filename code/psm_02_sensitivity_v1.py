@@ -30,7 +30,7 @@ print()
 print("=== eICU：时间锚定卒中 → 院内死亡（外部重复）===")
 e = pd.read_parquet(BASE + "/data/analysis_eicu_v2.parquet")
 c = duckdb.connect()
-B = "<LOCAL_PATH>"
+B = "data/mimiciv/mimic-SQL知识库/parquet/eicu_crd/eicu_crd"
 mort = c.execute("select patientunitstayid, hospitaldischargestatus from read_parquet('" + B + "/patient.parquet')").fetchdf()
 e = e.merge(mort, on="patientunitstayid", how="left")
 e = e[e.hospitaldischargestatus.notna()].copy()

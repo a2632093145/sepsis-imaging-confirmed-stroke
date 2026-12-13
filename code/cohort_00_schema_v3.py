@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import duckdb
-c = duckdb.connect(r"<LOCAL_PATH>", read_only=True)
+c = duckdb.connect(r"data/mimic-code-build/mimiciv_concepts.duckdb", read_only=True)
 print("schemas:", c.execute("select distinct schema_name from duckdb_tables()").fetchall())
 for t in ["mimiciv_derived.sepsis3","mimiciv_derived.icustay_detail","mimiciv_derived.sofa","mimiciv_icu.icustays","mimiciv_hosp.diagnoses_icd"]:
     try:

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import duckdb
-c = duckdb.connect(r"<LOCAL_PATH>", read_only=True)
+c = duckdb.connect(r"data/已加速-NWICU-SQL知识库/NWICU-SQL知识库/NWICU.duckdb", read_only=True)
 targets = ["anion gap","sodium","potassium","lactate","ph","rbc","red blood cell"]
 print("=== 精确匹配目标化验（Blood）===")
 for t in targets:

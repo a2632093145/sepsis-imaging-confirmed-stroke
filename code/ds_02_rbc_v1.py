@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import duckdb
-c = duckdb.connect(r"<LOCAL_PATH>", read_only=True)
+c = duckdb.connect(r"data/mimic-code-build/mimiciv_concepts.duckdb", read_only=True)
 rows = c.execute("""
 select table_name, column_name from duckdb_columns()
 where lower(column_name) like '%rbc%' or lower(column_name) like '%red_blood%'

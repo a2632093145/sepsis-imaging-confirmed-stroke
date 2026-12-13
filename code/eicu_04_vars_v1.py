@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 import duckdb
 c = duckdb.connect()
-B = "<LOCAL_PATH>"
-D = "<LOCAL_PATH>"
+B = "data/mimiciv/mimic-SQL知识库/parquet/eicu_crd/eicu_crd"
+D = "data/mimiciv/mimic-SQL知识库/parquet/eicu_crd/eicu_crd_derived"
 print("=== pivoted_bg 列 ===")
 print([r[0] for r in c.execute("describe select * from read_parquet('" + D + "/pivoted_bg.parquet') limit 1").fetchall()])
 print()

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import duckdb
 c = duckdb.connect()
-B = "<LOCAL_PATH>"
+B = "data/mimiciv/mimic-SQL知识库/parquet/eicu_crd/eicu_crd"
 P = B + "/medication.parquet"
 q = ("select count(distinct patientunitstayid) n from read_parquet('" + P + "') where "
      "lower(drugname) similar to '.*(vancomycin|piperacillin|cefepime|ceftriaxone|meropenem|levofloxacin|ciprofloxacin|"

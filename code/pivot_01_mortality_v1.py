@@ -11,7 +11,7 @@ import lightgbm as lgb
 BASE = r"."
 F15 = ["age","weight","gcs","anion_gap","sodium","potassium","lactate","ph","rbc","hf","htn","hld","pna","abx","vp"]
 SEED = 42
-c = duckdb.connect(r"<LOCAL_PATH>", read_only=True)
+c = duckdb.connect(r"data/mimic-code-build/mimiciv_concepts.duckdb", read_only=True)
 base = pd.read_parquet(BASE + "/data/analysis_mimic.parquet")
 ids = ",".join(str(int(x)) for x in base.hadm_id.unique())
 mort = c.execute("select hadm_id, hospital_expire_flag from mimiciv_hosp.admissions where hadm_id in (" + ids + ")").fetchdf()
@@ -43,7 +43,7 @@ for f in F15 + ["gcs"]:
     print("  %-10s %.3f (缺失 %.1f%%)" % (f, a, 100*(~m).mean()))
 
 # 加 SOFA 看天花板
-c2 = duckdb.connect(r"<LOCAL_PATH>", read_only=True)
+c2 = duckdb.connect(r"data/mimic-code-build/mimiciv_concepts.duckdb", read_only=True)
 sofa = c2.execute("select stay_id, sofa from mimiciv_derived.first_day_sofa where stay_id in ("
                   + ",".join(str(int(x)) for x in df.stay_id.unique()) + ")").fetchdf()
 c2.close()

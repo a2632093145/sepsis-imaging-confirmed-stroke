@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import duckdb, pandas as pd
 BASE = r"."
-c = duckdb.connect(r"<LOCAL_PATH>", read_only=True)
+c = duckdb.connect(r"data/mimic-code-build/mimiciv_concepts.duckdb", read_only=True)
 df = pd.read_parquet(BASE + "/data/analysis_mimic.parquet")
 ids = ",".join(str(int(x)) for x in df.hadm_id)
 

@@ -8,7 +8,7 @@ print("pos 行数:", len(pos), "| 唯一 (subject,hadm,charttime):", len(pos.dro
 print("charttime dtype:", pos.charttime.dtype)
 print(pos.head(3))
 
-c2 = duckdb.connect(r"<LOCAL_PATH>", read_only=True)
+c2 = duckdb.connect(r"data/mimic-code-build/mimiciv_concepts.duckdb", read_only=True)
 tim = c2.execute("select stay_id, hadm_id, subject_id, icu_intime, icu_outtime from mimiciv_derived.icustay_detail where stay_id in ("
                  + ",".join(str(int(x)) for x in base.stay_id.unique()) + ")").fetchdf()
 c2.close()

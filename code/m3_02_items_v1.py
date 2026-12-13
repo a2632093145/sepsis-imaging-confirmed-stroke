@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import duckdb
 c = duckdb.connect()
-B = "<LOCAL_PATH>"
+B = "data/mimiciv/mimic-SQL知识库/parquet/mimiciii/mimiciii"
 print("=== d_labitems 目标项 ===")
 q = ("select itemid, label, fluid from read_parquet('" + B + "/d_labitems.parquet') "
      "where lower(label) in ('anion gap','sodium','potassium','lactate','ph','red blood cells','rbc') "

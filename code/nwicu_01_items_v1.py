@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """NWICU 探针：找 15 变量对应的 itemid。"""
 import duckdb
-c = duckdb.connect(r"<LOCAL_PATH>", read_only=True)
+c = duckdb.connect(r"data/已加速-NWICU-SQL知识库/NWICU-SQL知识库/NWICU.duckdb", read_only=True)
 print("=== d_labitems 里的目标检验 ===")
 q = """select itemid, label, fluid, category from d_labitems
 where lower(label) similar to '.*(anion gap|sodium|potassium|lactate|ph|red blood cell|rbc|hemoglobin).*'"""

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import duckdb
 c = duckdb.connect()
-p = "<LOCAL_PATH>"
+p = "data/MIMIC-IV-Note-2.2-official/note/radiology.csv.gz"
 print("=== 结构 ===")
 print(c.execute("describe select * from read_csv_auto('" + p + "', sample_size=20000)").fetchdf())
 print("=== 行数 ===")

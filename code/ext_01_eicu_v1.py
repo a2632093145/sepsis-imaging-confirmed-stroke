@@ -16,7 +16,7 @@ SEED = 42
 base = pd.read_parquet(BASE + "/data/analysis_mimic.parquet")
 pos = pd.read_parquet(BASE + "/data/radiology_pos_v3.parquet")
 pos = pos[pos["trig"].notna()].copy(); pos["charttime"] = pd.to_datetime(pos["charttime"])
-c2 = duckdb.connect(r"<LOCAL_PATH>", read_only=True)
+c2 = duckdb.connect(r"data/mimic-code-build/mimiciv_concepts.duckdb", read_only=True)
 tim = c2.execute("select stay_id, hadm_id, subject_id, icu_intime, icu_outtime from mimiciv_derived.icustay_detail where stay_id in ("
                  + ",".join(str(int(x)) for x in base.stay_id.unique()) + ")").fetchdf()
 c2.close()

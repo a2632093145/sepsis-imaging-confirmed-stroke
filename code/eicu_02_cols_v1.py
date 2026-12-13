@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import duckdb
 c = duckdb.connect()
-b = "<LOCAL_PATH>"
+b = "data/mimiciv/mimic-SQL知识库/parquet/eicu_crd"
 for t in ["patient","pivoted_lab","pivoted_gcs","pivoted_treatment_vasopressor","pasthistory","treatment","apachepatientresult"]:
     for sub in [b + "/eicu_crd/", b + "/eicu_crd_derived/"]:
         import os

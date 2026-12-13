@@ -2,7 +2,7 @@
 """分类器精确率抽检：随机抽 40 条阳性报告，打印触发句供人工判读。"""
 import duckdb, pandas as pd, re, random
 BASE = r"."
-NOTE = "<LOCAL_PATH>"
+NOTE = "data/MIMIC-IV-Note-2.2-official/note/radiology.csv.gz"
 c = duckdb.connect()
 
 STROKE = re.compile(r"(infarct|ischemi|hemorrhage|hematoma|subarachnoid|subdural|intraparenchymal|large vessel occlusion)", re.I)

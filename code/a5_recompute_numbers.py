@@ -44,7 +44,7 @@ print("landmark_or=%.2f (%.2f-%.2f)" % (o2,lo2,hi2))
 
 # eICU 关联
 ck = duckdb.connect()
-m = ck.execute("select patientunitstayid, hospitaldischargestatus from read_parquet('<LOCAL_PATH>')").fetchdf()
+m = ck.execute("select patientunitstayid, hospitaldischargestatus from read_parquet('data/mimiciv/mimic-SQL知识库/parquet/eicu_crd/eicu_crd/patient.parquet')").fetchdf()
 ck.close()
 e = ec.merge(m, on="patientunitstayid", how="left")
 e = e[e.hospitaldischargestatus.notna()].copy()

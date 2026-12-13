@@ -3,8 +3,8 @@
 import duckdb, pandas as pd
 BASE = r"."
 c = duckdb.connect()
-B = "<LOCAL_PATH>"
-D = "<LOCAL_PATH>"
+B = "data/mimiciv/mimic-SQL知识库/parquet/eicu_crd/eicu_crd"
+D = "data/mimiciv/mimic-SQL知识库/parquet/eicu_crd/eicu_crd_derived"
 
 # 1) 年龄：字符串，含 '> 89'
 age_sql = """

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import duckdb, json
-c = duckdb.connect(r"<LOCAL_PATH>", read_only=True)
+c = duckdb.connect(r"data/mimic-code-build/mimiciv_concepts.duckdb", read_only=True)
 
 STROKE = """(icd_code LIKE 'I63%' OR icd_code LIKE 'I61%' OR icd_code LIKE 'I62%' OR icd_code LIKE 'I64%'
           OR icd_code IN ('431','432','433','434','435','436','437','438')

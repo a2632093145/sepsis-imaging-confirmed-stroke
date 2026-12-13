@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 import duckdb, pandas as pd, re
 BASE = r"."
-NOTE = "<LOCAL_PATH>"
+NOTE = "data/MIMIC-IV-Note-2.2-official/note/radiology.csv.gz"
 c = duckdb.connect()
 
 base = pd.read_parquet(BASE + "/data/analysis_mimic.parquet")[["subject_id","hadm_id","stay_id"]]
 ids = ",".join(str(int(x)) for x in base.subject_id.unique())
-c2 = duckdb.connect(r"<LOCAL_PATH>", read_only=True)
+c2 = duckdb.connect(r"data/mimic-code-build/mimiciv_concepts.duckdb", read_only=True)
 tim = c2.execute("select stay_id, hadm_id, subject_id, icu_intime from mimiciv_derived.icustay_detail where stay_id in (" + ",".join(str(int(x)) for x in base.stay_id.unique()) + ")").fetchdf()
 c2.close()
 coh = base.merge(tim[["stay_id","icu_intime"]], on="stay_id", how="left")

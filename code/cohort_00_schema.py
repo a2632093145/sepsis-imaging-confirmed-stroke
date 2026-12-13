@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import duckdb
-c = duckdb.connect(r"<LOCAL_PATH>", read_only=True)
+c = duckdb.connect(r"data/mimic-code-build/mimiciv_concepts.duckdb", read_only=True)
 for t in ["sepsis3","icustay_detail","icustays","patients","admissions"]:
     print("===", t)
     print("  ", [r[0]+":"+r[1] for r in c.execute("describe " + t).fetchall()][:14])

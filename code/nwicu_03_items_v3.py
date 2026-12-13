@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import duckdb
-c = duckdb.connect(r"<LOCAL_PATH>", read_only=True)
+c = duckdb.connect(r"data/已加速-NWICU-SQL知识库/NWICU-SQL知识库/NWICU.duckdb", read_only=True)
 print("=== RBC / 红细胞 相关 ===")
 print(c.execute("select itemid,label,fluid from d_labitems where lower(label) like '%red blood%' or lower(label) like '%rbc%' or lower(label) like '%erythro%'").fetchdf().to_string())
 print()

@@ -2,7 +2,7 @@
 """分类器 v3：加严排除（不确定/建议/旧灶/术后），并重新抽检。"""
 import duckdb, pandas as pd, re
 BASE = r"."
-NOTE = "<LOCAL_PATH>"
+NOTE = "data/MIMIC-IV-Note-2.2-official/note/radiology.csv.gz"
 c = duckdb.connect()
 
 STROKE = re.compile(r"(infarct|ischemi|hemorrhage|hematoma|subarachnoid|subdural|intraparenchymal|large vessel occlusion)", re.I)
