@@ -1,0 +1,15 @@
+# -*- coding: utf-8 -*-
+import duckdb
+c = duckdb.connect(r"<LOCAL_PATH>", read_only=True)
+print("=== RBC / 红细胞 相关 ===")
+print(c.execute("select itemid,label,fluid from d_labitems where lower(label) like '%red blood%' or lower(label) like '%rbc%' or lower(label) like '%erythro%'").fetchdf().to_string())
+print()
+print("=== d_items 全部标签（前 40，看粒度）===")
+print(c.execute("select itemid,label,linksto from d_items order by itemid limit 40").fetchdf().to_string())
+print()
+print("=== 体重/升压药 相关 ===")
+print(c.execute("select itemid,label,linksto from d_items where lower(label) like '%weight%' or lower(label) like '%norepinephrine%' or lower(label) like '%vasopress%'").fetchdf().to_string())
+print()
+print("=== prescriptions 药名样例 ===")
+print(c.execute("select drug, count(*) n from prescriptions group by 1 order by n desc limit 8").fetchdf().to_string())
+c.close()

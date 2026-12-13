@@ -1,0 +1,13 @@
+duckdb
+pandas
+numpy
+scikit-learn
+lightgbm
+xgboost
+catboost
+imbalanced-learn
+statsmodels
+scipy
+matplotlib
+openpyxl
+shap
